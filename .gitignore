@@ -1,0 +1,11 @@
+.vs/
+**/bin/
+**/obj/
+*.csproj.user
+*.suo
+.DS_Store
+SIM/App_Data/
+**/TestResults/
+*.bak
+*.mdf
+*.ldf

@@ -1,0 +1,55 @@
+@model LoginViewModel
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign In · SIMS</title>
+    <link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/portal-reference.css" asp-append-version="true" />
+</head>
+<body class="login-body">
+<main class="login-shell">
+    <section class="login-intro" aria-labelledby="portal-title">
+        <div class="portal-brand">
+            <span class="brand-mark"><span class="portal-icon icon-school" aria-hidden="true"></span></span>
+            <span><strong>SIMS UNIVERSITY</strong><small>ACADEMIC PORTAL</small></span>
+        </div>
+        <div class="intro-copy">
+            <h1 id="portal-title">Academic Management Portal</h1>
+            <p>Manage student records, class schedules, grades, and enrollment requests in one place.</p>
+        </div>
+        <p class="login-access"><span class="portal-icon icon-shield" aria-hidden="true"></span>
+            <span>Contact your administrator if you need an account or access.</span></p>
+    </section>
+    <section class="login-panel" aria-labelledby="login-title">
+        <h2 id="login-title">Sign In</h2>
+        <p class="muted">Use your school-issued username or email to sign in.</p>
+        @if (ViewData["InvalidAccount"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+        <form asp-action="Index" method="post" class="login-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input asp-for="ReturnUrl" type="hidden" />
+            <div>
+                <label asp-for="Username" class="form-label">Username or email</label>
+                <div class="login-input"><span class="portal-icon icon-user"></span>
+                    <input asp-for="Username" class="form-control" autocomplete="username" placeholder="Enter your username or email…" required /></div>
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+            <div>
+                <label asp-for="Password" class="form-label">Password</label>
+                <div class="login-input password-input">
+                    <span class="portal-icon icon-lock" aria-hidden="true"></span>
+                    <input asp-for="Password" id="password" type="password" class="form-control" autocomplete="current-password" required />
+                    <button class="password-toggle" id="password-toggle" type="button" aria-controls="password"
+                            aria-label="Show password" hidden>Show</button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary login-submit">Sign In</button>
+        </form>
+    </section>
+</main>
+<script src="~/js/login.js" asp-append-version="true" defer></script>
+</body>
+</html>
